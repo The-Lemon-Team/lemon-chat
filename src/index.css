@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TelegramLayout: mobile = stacked, desktop = 3 columns */
+.telegram-layout-grid {
+  grid-template-areas: "nav" "list" "main";
+}
+@media (min-width: 768px) {
+ .telegram-layout-grid {
+    grid-template-areas: "nav list main";
+  }
+}
