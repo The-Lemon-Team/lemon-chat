@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ChatType {
+  PRIVATE
+  GROUP
+}
+
+enum AnalysisStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  messages  Message[]
+}
+
+model Chat {
+  id        String   @id @default(uuid())
+  title     String
+  type      ChatType
+  createdAt DateTime @default(now())
+  messages  Message[]
+}
+
+model Message {
+  id              String         @id @default(uuid())
+  content         String?
+  senderId        String
+  chatId          String
+  metadata        Json?
+  createdAt       DateTime      @default(now())
+  analysisStatus  AnalysisStatus @default(PENDING)
+  sender          User          @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  chat            Chat          @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  @@index([chatId])
+  @@index([createdAt])
+  @@index([analysisStatus])
+}

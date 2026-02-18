@@ -20,6 +20,13 @@ export interface IUser {
   color?: string;
 }
 
+export interface IChatGroup {
+  id: string;
+  name: string;
+  /** Unread count for this group; for "All chats" use totalUnreadCount from NavSidebar prop */
+  unreadCount?: number;
+}
+
 export interface IChatPreview {
   id: string;
   title: string;
@@ -30,6 +37,8 @@ export interface IChatPreview {
   isPinned: boolean;
   isMuted: boolean;
   status: "online" | "offline" | "typing...";
+  /** Optional: for filtering by folder/group in NavSidebar */
+  groupId?: string;
 }
 
 export interface IMessage {

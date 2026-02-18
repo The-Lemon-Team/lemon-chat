@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: bubbles-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bubbles}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bubbles_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-bubbles_chat}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bubbles} -d ${POSTGRES_DB:-bubbles_chat}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bubbles-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bubbles-backend
+    working_dir: /app/backend
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://${POSTGRES_USER:-bubbles}:${POSTGRES_PASSWORD:-bubbles_secret}@postgres:5432/${POSTGRES_DB:-bubbles_chat}
+      PORT: ${PORT:-3001}
+    ports:
+      - "${PORT:-3001}:3001"
+    volumes:
+      - .:/app
+      - /app/backend/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: npm run start:dev
+    networks:
+      - bubbles-network
+
+volumes:
+  postgres_data:
+
+networks:
+  bubbles-network:
+    driver: bridge

@@ -23,6 +23,7 @@ export const mockChats: IChatPreview[] = [
   {
     id: "1",
     title: "Design Team",
+    groupId: "work",
     unreadCount: 2,
     lastMessageContent: "Can we move the meeting to 3pm?",
     lastMessageDate: today(14, 22),
@@ -33,6 +34,7 @@ export const mockChats: IChatPreview[] = [
   {
     id: "2",
     title: "Anna",
+    groupId: "personal",
     unreadCount: 0,
     lastMessageContent: "Thanks for the link!",
     lastMessageDate: today(13, 45),
@@ -43,8 +45,7 @@ export const mockChats: IChatPreview[] = [
   {
     id: "3",
     title: "Dev Channel",
-    // Optional: use any image URL to test avatar; omit to see letter fallback
-    // avatarUrl: "https://placehold.co/96x96?text=D",
+    groupId: "work",
     unreadCount: 12,
     lastMessageContent: "New build is ready for QA",
     lastMessageDate: yesterday(18, 0),
@@ -55,6 +56,7 @@ export const mockChats: IChatPreview[] = [
   {
     id: "4",
     title: "Mom",
+    groupId: "personal",
     unreadCount: 0,
     lastMessageContent: "Call me when you're free",
     lastMessageDate: yesterday(9, 15),
@@ -65,6 +67,7 @@ export const mockChats: IChatPreview[] = [
   {
     id: "5",
     title: "Support Bot",
+    groupId: "work",
     unreadCount: 1,
     lastMessageContent: "Your ticket #4421 has been resolved.",
     lastMessageDate: daysAgo(2, 11, 30),
@@ -75,6 +78,7 @@ export const mockChats: IChatPreview[] = [
   {
     id: "6",
     title: "Book Club",
+    groupId: "personal",
     unreadCount: 0,
     lastMessageContent: "Next meeting: Saturday at the usual place",
     lastMessageDate: daysAgo(3, 19, 0),
